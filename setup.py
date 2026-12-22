@@ -11,9 +11,6 @@ from setuptools import find_packages
 import platform
 
 # from ctypes.util import find_library
-setup_requires = [
-    'setuptools_scm',
-]
 install_requires = [
     'filelock',
     'nose2',
@@ -41,9 +38,6 @@ setup(
       description='cython cmake template modules',
       url='https://github.com/Sirokujira/cython-scikit-build-template',
       version='0.0.1.dev2',
-      # check github tag version
-      use_scm_version=False,
-      setup_requires=setup_requires,
       author='Tooru Oonuma',
       author_email='t753github@gmail.com',
       maintainer='Tooru Oonuma',
@@ -62,19 +56,11 @@ setup(
       classifiers=[
           'License :: OSI Approved :: MIT License',
           'Programming Language :: Python',
-          'Programming Language :: Python :: 2.7',
           'Programming Language :: Python :: 3',
-          'Programming Language :: Python :: 3.5',
-          'Programming Language :: Python :: 3.6',
-          'Programming Language :: Python :: 3.7',
-          'Programming Language :: Python :: 3.8',
+          'Programming Language :: Python :: 3.11',
+          'Programming Language :: Python :: 3.12',
+          'Programming Language :: Python :: 3.13',
           'Programming Language :: Python :: Implementation :: CPython',
           'Programming Language :: Python :: Implementation :: PyPy'
       ],
-      # use nose2
-      tests_require=['mock', 'nose'],
-      test_suite='nose2.collector.collector',
-      # use pytest?
-      # tests_require=['pytest'],
-      # test_suite='tests'
       )
