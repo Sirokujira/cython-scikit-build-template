@@ -1,6 +1,12 @@
 name: Packaging
 
-on: [push]
+# Tags only: upload_package publishes to Test PyPI on every run it reaches
+# (and to PyPI for a tag), so a plain push must not start it. The jobs below
+# still name retired runners, Python versions and action versions, and need
+# updating before the next release.
+on:
+  push:
+    tags: ["**"]
 
 jobs:
   build_sdist:

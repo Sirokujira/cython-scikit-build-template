@@ -1,5 +1,5 @@
 # Defines the CMake commands/policies
-cmake_minimum_required(VERSION 3.12.0)
+cmake_minimum_required(VERSION 3.15)
 
 # Set the project name
 project(template)
@@ -15,13 +15,10 @@ find_package(Cython)
 set(EXTERNAL_MODULE_PATH "")
 list(APPEND EXTERNAL_MODULE_PATH $ENV{PCL_ROOT}/cmake)
 
+# macOS: no CMAKE_OSX_ARCHITECTURES here. scikit-build passes the running
+# interpreter's own architecture and deployment target; forcing x86_64 built
+# modules an Apple Silicon Python cannot load.
 # https://scikit-build.readthedocs.io/en/latest/generators.html#macosx
-if(APPLE)
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.9")
-set(CMAKE_OSX_ARCHITECTURES "x86_64")
-# set(CMAKE_OSX_DEPLOYMENT_TARGET "10.6")
-# set(CMAKE_OSX_ARCHITECTURES "intel")
-endif(APPLE)
 
 # Make the scripts available in the 'cmake' directory available for the
 # 'include()' command, 'find_package()' command.

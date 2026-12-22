@@ -4,11 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[![travisCI](https://img.shields.io/travis/sirokujira/cython-scikit-build-template.svg)](https://travis-ci.org/sirokujira/cython-scikit-build-template)
-[![CircleCI](https://circleci.com/gh/Sirokujira/cython-scikit-build-template.svg?style=svg)](https://circleci.com/gh/Sirokujira/cython-scikit-build-template)
-[![appveyor](https://ci.appveyor.com/api/projects/status/094vyvbr9r012ial?svg=true)](https://ci.appveyor.com/project/Sirokujira/cython-scikit-build-template)
-
-[![Build Status](https://dev.azure.com/sirokujira/scikit-build-template/_apis/build/status/Sirokujira.cython-scikit-build-template?branchName=master)](https://dev.azure.com/sirokujira/scikit-build-template/_build/latest?definitionId=3&branchName=master)
+[![Tests](https://github.com/Sirokujira/cython-scikit-build-template/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Sirokujira/cython-scikit-build-template/actions/workflows/tests.yml)
 
 [![Coverage](https://coveralls.io/repos/github/Sirokujira/cython-scikit-build-template/badge.svg?branch=master)](https://coveralls.io/github/Sirokujira/cython-scikit-build-template?branch=master)
 [![codecov](https://codecov.io/gh/Sirokujira/cython-scikit-build-template/branch/master/graph/badge.svg)](https://codecov.io/gh/Sirokujira/cython-scikit-build-template)
@@ -65,13 +61,7 @@ MIT License (see `LICENSE` file).
 
 # build
 
-* appveyor : https://www.appveyor.com/
-
-* travisci : https://travis-ci.org/
-
-* circleCI : https://circleci.com/
-
-* azure-pipeline : https://azure.microsoft.com/ja-jp/services/devops/pipelines/
+* GitHub Actions : https://docs.github.com/actions
 
 # Test
 
@@ -93,13 +83,7 @@ MIT License (see `LICENSE` file).
 
 # Package
 
-* travisCI + PyPI(Reference) : https://github.com/travis-ci/travis.rb
-
-https://docs.travis-ci.com/user/deployment-v2/providers/pypi/
-
-```sh
-$ travis encrypt $(your-pypi-password-here) --add deploy.password
-```
+* GitHub Actions + PyPI : `.github/workflows/packaging.yml`
 
 # generate CHANGELOG.md
 
