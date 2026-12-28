@@ -32,6 +32,16 @@ elif platform.system() == 'Darwin':
 else:
     CMAKE_ARGS = ['-DCMAKE_C_COMPILER=gcc', '-DCMAKE_CXX_COMPILER=g++']
 
+packages = find_packages(
+    'src',
+    exclude=["*.tests", "*.tests.*", "tests.*", "tests"],
+)
+
+# The pxd files, and the C++ headers they name, let other Cython projects
+# `from temp.rect cimport Rectangle`. One entry per package: scikit-build
+# before 1.0 ignores one for ''.
+package_data = {package: ['*.pxd', '*.h'] for package in packages}
+
 setup(
       name='scikit_build_template',
       # name='temp',
@@ -44,10 +54,8 @@ setup(
       maintainer_email='t753github@gmail.com',
       license='MIT',
       cmake_args=CMAKE_ARGS,
-      packages=find_packages(
-          'src',
-          exclude=["*.tests", "*.tests.*", "tests.*", "tests"],
-      ),
+      packages=packages,
+      package_data=package_data,
       zip_safe=False,
       # The extra '/' was *only* added to check that scikit-build can handle it.
       # package_dir={'scikit-build-template': 'src/'},
@@ -60,6 +68,7 @@ setup(
           'Programming Language :: Python :: 3.11',
           'Programming Language :: Python :: 3.12',
           'Programming Language :: Python :: 3.13',
+          'Programming Language :: Python :: 3.14',
           'Programming Language :: Python :: Implementation :: CPython',
           'Programming Language :: Python :: Implementation :: PyPy'
       ],
