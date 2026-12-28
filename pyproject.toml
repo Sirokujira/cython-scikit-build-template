@@ -3,7 +3,7 @@ requires = ["setuptools", "wheel", "scikit-build", "cmake", "ninja", "Cython", "
 
 # Wheels for a release: .github/workflows/packaging.yml
 [tool.cibuildwheel]
-build = "cp311-* cp312-* cp313-*"
+build = "cp311-* cp312-* cp313-* cp314-*"
 skip = "*-musllinux_*"
 archs = "auto64"
 test-requires = "pytest"
