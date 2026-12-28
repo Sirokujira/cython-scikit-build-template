@@ -13,7 +13,7 @@ You can contribute in many ways:
 Report Bugs
 ~~~~~~~~~~~
 
-Report bugs at https://github.com/Sirokujira/cython-cmake-template/issues.
+Report bugs at https://github.com/Sirokujira/cython-scikit-build-template/issues.
 
 If you are reporting a bug, please include:
 
@@ -36,15 +36,15 @@ is open to whoever wants to implement it.
 Write Documentation
 ~~~~~~~~~~~~~~~~~~~
 
-The cython-cmake-template project could always use more documentation. We welcome help
-with the official cython-cmake-template docs, in docstrings, or even on blog posts and
+The cython-scikit-build-template project could always use more documentation. We welcome help
+with the official cython-scikit-build-template docs, in docstrings, or even on blog posts and
 articles for the web.
 
 Submit Feedback
 ~~~~~~~~~~~~~~~
 
 The best way to send feedback is to file an issue at
-https://github.com/Sirokujira/cython-cmake-template/issues.
+https://github.com/Sirokujira/cython-scikit-build-template/issues.
 
 If you are proposing a new feature:
 
@@ -57,20 +57,20 @@ If you are proposing a new feature:
 Get Started
 -----------
 
-Ready to contribute? Here's how to set up `cython-cmake-template` for local development.
+Ready to contribute? Here's how to set up `cython-scikit-build-template` for local development.
 
-1. Fork the `cython-cmake-template` repo on GitHub.
+1. Fork the `cython-scikit-build-template` repo on GitHub.
 2. Clone your fork locally::
 
-    $ git clone git@github.com:your_name_here/cython-cmake-template.git
+    $ git clone git@github.com:your_name_here/cython-scikit-build-template.git
 
 3. Install your local copy into a virtualenv. Assuming you have
    virtualenvwrapper installed (`pip install virtualenvwrapper`), this is how
    you set up your cloned fork for local development::
 
-    $ mkvirtualenv cython-cmake-template
-    $ cd cython-cmake-template/
-    $ python setup.py develop
+    $ mkvirtualenv cython-scikit-build-template
+    $ cd cython-scikit-build-template/
+    $ pip install ".[test]"
 
 4. Create a branch for local development::
 
@@ -82,7 +82,7 @@ Ready to contribute? Here's how to set up `cython-cmake-template` for local deve
    the tests, including testing other Python versions with tox::
 
     $ flake8
-    $ python setup.py test
+    $ pytest tests
     $ tox
 
    If needed, you can get flake8 and tox by using `pip install` to install
@@ -106,9 +106,9 @@ Before you submit a pull request, check that it meets these guidelines:
 
 2. If the pull request adds functionality, the docs should be updated. Put
    your new functionality into a function with a docstring, and add the
-   feature to the list in `README.rst`.
+   feature to the list in `README.md`.
 
-3. The pull request should work for Python 2.7, and 3.5, 3.6, 3.7 and PyPy.
+3. The pull request should work for Python 3.11 to 3.14.
    Check https://github.com/Sirokujira/cython-scikit-build-template/actions
    and make sure that the tests pass for all supported Python versions.
 
@@ -118,4 +118,4 @@ Tips
 
 To run a subset of tests::
 
-    $ pytest tests/test_skbuild.py
+    $ pytest tests/test_rect.py

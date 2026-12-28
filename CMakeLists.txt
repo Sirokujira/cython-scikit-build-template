@@ -77,7 +77,7 @@ list(APPEND EXTERNAL_PKG_DEFINITIONS ${PCL_DEFINITIONS})
 # find_package(PkgConfig)
 
 # set once(override)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${EXTERNAL_PKG_INCLUDE})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/temp ${EXTERNAL_PKG_INCLUDE})
 link_directories(${EXTERNAL_PKG_LIBRARYDIR})
 add_definitions(${EXTERNAL_PKG_DEFINITIONS})
 

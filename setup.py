@@ -11,12 +11,14 @@ from setuptools import find_packages
 import platform
 
 # from ctypes.util import find_library
-install_requires = [
-    'filelock',
-    'nose2',
-    'numpy',
-    'Cython',
-]
+# What the built modules import at run time: nothing. Build requirements are
+# in pyproject.toml, so pip installs them only while it builds.
+install_requires = []
+
+extras_require = {
+    # tests/test_cimport.py compiles a small Cython module.
+    'test': ['pytest', 'Cython'],
+}
 
 MOD_NAMES = [
     'pi_calculator',
@@ -24,8 +26,7 @@ MOD_NAMES = [
 ]
 
 if platform.system() == 'Windows':
-    # https://stackoverflow.com/questions/31262342/cmake-g-ninja-on-windows-specify-x64
-    # CMAKE_ARGS=['-DCMAKE_C_COMPILER=cl.exe', '-DCMAKE_CXX_COMPILER=cl.exe', '-DMSVC_TOOLSET_VERSION=140']
+    # https://stackoverflow.com/questions/31262342/
     CMAKE_ARGS = ['-DCMAKE_C_COMPILER=cl.exe', '-DCMAKE_CXX_COMPILER=cl.exe']
 elif platform.system() == 'Darwin':
     CMAKE_ARGS = ['-DCMAKE_C_COMPILER=clang', '-DCMAKE_CXX_COMPILER=clang++']
@@ -57,10 +58,11 @@ setup(
       packages=packages,
       package_data=package_data,
       zip_safe=False,
-      # The extra '/' was *only* added to check that scikit-build can handle it.
+      # The extra '/' only checks that scikit-build can handle it.
       # package_dir={'scikit-build-template': 'src/'},
       package_dir={'': 'src'},
       install_requires=install_requires,
+      extras_require=extras_require,
       classifiers=[
           'License :: OSI Approved :: MIT License',
           'Programming Language :: Python',

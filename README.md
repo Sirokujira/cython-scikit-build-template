@@ -14,30 +14,54 @@
 [![Read the Docs](https://readthedocs.org/projects/cython-scikit-build-template/badge/?version=latest)](https://cython-scikit-build-template.readthedocs.io/en/latest/?badge=latest)
 
 
-*template* is an implementation of .
-template consists、 `temp.rect`.
+A small project to copy when you want to build Cython extension modules
+with [scikit-build](https://scikit-build.readthedocs.io/) and CMake. It
+builds two modules, `temp.rect` (a wrapped C++ class) and
+`temp.pi_calculator` (a C++ class with a callback).
 
-## Installation
+## Build and test
 
-For detailed instructions on installing template, see [the installation guide](https://cython-scikit-build-template.template.org/en/stable/install.html).
-
-You can install template using `pip`:
+You need Python 3.11 or newer and a C++ compiler. pip fetches CMake,
+Ninja, Cython and the rest for the build by itself.
 
 ```sh
-$ python -m pip install cython-scikit-build-template
+git clone https://github.com/Sirokujira/cython-scikit-build-template
+cd cython-scikit-build-template
+pip install ".[test]"
+pytest tests
 ```
 
-The latest version of template libraries are included in binary packages (wheels).
-For the source package, you will need to install template before installing template, if you want to use it.
+```python
+>>> from temp.rect import Rectangle
+>>> Rectangle(1, 2, 4, 6).getArea()
+12
+```
 
-## Development
+Install from a clone, not by name: the `template` package on PyPI is an
+unrelated project, and `scikit-build-template` there is an old version of
+this one.
 
-Please see [the contribution guide](https://cython-scikit-build-template.template.org/en/stable/contribution.html).
+## Files to change in your own project
 
-## More information
+| file | what it does |
+|---|---|
+| `pyproject.toml` | what the build needs, and the wheels a release builds |
+| `setup.py` | package name, version, run-time requirements (none here) |
+| `CMakeLists.txt` | finds Python, Cython and any library you wrap |
+| `src/temp/CMakeLists.txt` | one block per extension module |
+| `src/temp/c_rectangle.pxd` | declares the C++ class to Cython |
+| `src/temp/rect.pyx`, `rect.pxd` | the Python class that wraps it |
+| `src/temp/Rectangle.h`, `.cxx` | the C++ code being wrapped |
 
-- [Release notes](https://github.com/sirokujira/cython-scikit-build-template/releases)
-- [Projects using template](https://github.com/sirokujira/cython-scikit-build-template/wiki/Projects-using-template)
+To add a module, put `<name>.pyx` in `src/temp/`, copy a block in
+`src/temp/CMakeLists.txt`, and install again.
+
+The `.pxd` files and headers are installed too, so another Cython project
+can write `from temp.rect cimport Rectangle`.
+[cppast2autopxd](https://github.com/Sirokujira/cppast2autopxd) can
+generate the declaration `.pxd` from a C++ header;
+[python-pcl_skbuild](https://github.com/Sirokujira/python-pcl_skbuild) is
+a large project built this way.
 
 ## License
 
@@ -64,8 +88,6 @@ MIT License (see `LICENSE` file).
 * GitHub Actions : https://docs.github.com/actions
 
 # Test
-
-* nose2 : https://docs.nose2.io/en/latest/usage.html
 
 * pytest : https://docs.pytest.org/en/stable/customize.html
 

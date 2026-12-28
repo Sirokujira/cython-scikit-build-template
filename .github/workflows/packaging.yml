@@ -35,12 +35,12 @@ jobs:
           python-version: "3.13"
       - name: Build the sdist
         run: |
-          pip install build twine pytest
+          pip install build twine
           python -m build --sdist
           twine check dist/*
       - name: Install from the sdist and test
         run: |
-          pip install dist/*.tar.gz
+          pip install "$(ls dist/*.tar.gz)[test]"
           pytest tests -v
       - uses: actions/upload-artifact@v7
         with:
