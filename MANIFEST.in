@@ -2,5 +2,4 @@
 # be installed.
 recursive-include src CMakeLists.txt *.pyx *.pxi *.pxd *.cxx *.h
 include LICENSE
-include docs/LICENSE_THIRD_PARTY
 include docs/source/license.rst

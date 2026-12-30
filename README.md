@@ -41,6 +41,13 @@ Install from a clone, not by name: the `template` package on PyPI is an
 unrelated project, and `scikit-build-template` there is an old version of
 this one.
 
+To build the documentation:
+
+```sh
+pip install . -r docs/requirements.txt
+sphinx-build docs/source docs/build/html
+```
+
 ## Files to change in your own project
 
 | file | what it does |

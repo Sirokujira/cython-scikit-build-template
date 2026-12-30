@@ -1,9 +1,11 @@
-.. _overview:
+Overview
+========
 
-template Overview
-=================
+The project builds two extension modules:
 
-.. module:: template
+``temp.rect``
+   a C++ class (``Rectangle``) wrapped as a Python class;
+``temp.pi_calculator``
+   a C++ class that reports its result through a callback.
 
-`template <https://github.com/Sirokujira/template>`_ is an implementation of cython cmake template.
-
+The README lists the files to change in a project of your own.

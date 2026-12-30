@@ -1,16 +1,10 @@
-============================================
-template -- use cmake build template
-============================================
+============================
+cython-scikit-build-template
+============================
 
-This is the `template <https://github.com/Sirokujira/template>`_ documentation.
-
-.. module:: template
-
-.. toctree::
-   :maxdepth: 1
-
-Indices and tables
-==================
+A small project to copy when you want to build Cython extension modules
+with scikit-build and CMake
+(`source <https://github.com/Sirokujira/cython-scikit-build-template>`_).
 
 .. toctree::
    :maxdepth: 1
