@@ -35,3 +35,16 @@ jobs:
         run: pip install -v ".[test]"
       - name: Run tests
         run: pytest tests -v
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the package and Sphinx
+        run: pip install . -r docs/requirements.txt
+      - name: Build the documentation
+        run: sphinx-build -W --keep-going docs/source docs/build/html
