@@ -63,6 +63,14 @@ sphinx-build docs/source docs/build/html
 To add a module, put `<name>.pyx` in `src/temp/`, copy a block in
 `src/temp/CMakeLists.txt`, and install again.
 
+Three lines worth keeping when you copy these files:
+
+- `# cython: binding=False` at the top of `rect.pyx`: without it
+  `Rectangle.getArea(something_else)` is not refused, and crashes.
+- `except +` in `c_rectangle.pxd`: a C++ exception becomes a Python one.
+- `except *` in `pi_calculator.pyx`: an exception raised in a callback
+  reaches the caller.
+
 The `.pxd` files and headers are installed too, so another Cython project
 can write `from temp.rect cimport Rectangle`.
 [cppast2autopxd](https://github.com/Sirokujira/cppast2autopxd) can
