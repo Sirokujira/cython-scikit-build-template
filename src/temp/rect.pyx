@@ -1,3 +1,7 @@
+# cython: binding=False, embedsignature=True, embedsignature.format=clinic
+# binding=False makes Python check `self`. Without it, Rectangle.getArea(obj)
+# reads whatever obj is as a Rectangle: a wrong number or a crash. The other
+# two keep help() and inspect.signature() working.
 from temp cimport c_rectangle
 
 cdef class Rectangle:

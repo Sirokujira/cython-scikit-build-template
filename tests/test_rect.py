@@ -1,3 +1,4 @@
+import inspect
 from unittest import TestCase
 # from nose2.tools import assert_equal
 
@@ -23,3 +24,23 @@ class RectangleTest(TestCase):
         self.test_getLength()
         self.test_getHeight()
         self.test_getArea()
+
+    def test_result_that_does_not_fit_raises(self):
+        with self.assertRaises(OverflowError):
+            Rectangle(0, 0, 100000, 100000).getArea()
+        with self.assertRaises(OverflowError):
+            Rectangle(-2**31, 0, 2**31 - 1, 1).getLength()
+
+    def test_failed_move_changes_nothing(self):
+        with self.assertRaises(OverflowError):
+            self.rectangle.move(1, 2**31 - 1)
+        self.assertEqual((self.rectangle.x, self.rectangle.y), (1, 2))
+
+    def test_method_refuses_another_type_as_self(self):
+        for wrong in (None, 3, "text", object()):
+            with self.assertRaises(TypeError):
+                Rectangle.getArea(wrong)
+
+    def test_signature_is_visible(self):
+        self.assertEqual(list(inspect.signature(Rectangle.move).parameters),
+                         ["self", "dx", "dy"])
